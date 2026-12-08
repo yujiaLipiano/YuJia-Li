@@ -1,11 +1,331 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-    <title>我的个人站</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李老师钢琴工作室 | 专业钢琴教学与艺术指导</title>
+    <!-- 引入 Tailwind CSS 实现响应式布局 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 衬线字体，营造古典音乐质感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#FAF6F0',   /* 羊皮纸暖白背景 */
+                        cream: '#F3ECE1',       /* 柔和奶油色卡片 */
+                        walnut: '#2C221E',      /* 胡桃木深棕主文字 */
+                        taupe: '#6E5D54',       /* 暖灰褐次要文字 */
+                        antiqueGold: '#B68938', /* 复古哑光金点缀 */
+                        goldHover: '#966F28',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', 'serif'],
+                        display: ['"Cormorant Garamond"', '"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #2C221E;
+            font-family: 'Noto Serif SC', serif;
+        }
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #B68938, transparent);
+        }
+    </style>
 </head>
-<body>
-    <h1>你好，我是 [你的名字]</h1>
-    <p>这里以后会放我的音乐和介绍。</p>
+<body class="antialiased selection:bg-antiqueGold selection:text-white">
+
+    <!-- 顶部导航栏 -->
+    <header class="fixed top-0 w-full z-40 bg-parchment/90 backdrop-blur-md border-b border-antiqueGold/20">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3">
+                <span class="text-2xl font-display font-bold tracking-wider text-walnut">ATELIER PIANO</span>
+                <span class="hidden sm:inline-block text-xs tracking-widest text-antiqueGold border-l border-antiqueGold/40 pl-3">钢琴艺术工作室</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm tracking-widest text-taupe">
+                <a href="#about" class="hover:text-antiqueGold transition">关于导师</a>
+                <a href="#courses" class="hover:text-antiqueGold transition">课程体系</a>
+                <a href="#videos" class="hover:text-antiqueGold transition">演奏赏析</a>
+                <a href="#students" class="hover:text-antiqueGold transition">教学成果</a>
+            </nav>
+            <button onclick="openModal()" class="px-5 py-2.5 bg-walnut text-parchment text-xs tracking-widest hover:bg-antiqueGold transition duration-300 rounded-sm">
+                预约试听
+            </button>
+        </div>
+    </header>
+
+    <!-- 首屏主视觉 (Hero Section) -->
+    <section class="pt-32 pb-20 md:pt-44 md:pb-32 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7 space-y-6">
+                <p class="text-xs tracking-[0.25em] text-antiqueGold uppercase font-display font-semibold">Classical Piano Education & Performance</p>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-walnut">
+                    在黑白琴键之间，<br>
+                    <span class="text-antiqueGold font-normal">唤醒对音乐的感知力</span>
+                </h1>
+                <p class="text-taupe leading-relaxed text-base md:text-lg max-w-xl font-light">
+                    专注学院派系统钢琴教学。拒绝机械枯燥的指法重复，将意大利古典音乐传统与科学触键方法融入每一节一对一课程，陪伴孩子与成人爱好者建立终身的审美与表达能力。
+                </p>
+                <div class="pt-4 flex flex-wrap gap-4">
+                    <button onclick="openModal()" class="px-8 py-3.5 bg-antiqueGold text-white text-sm tracking-widest hover:bg-goldHover transition shadow-sm rounded-sm">
+                        预约一对一评估课
+                    </button>
+                    <a href="#videos" class="px-8 py-3.5 border border-walnut/30 text-walnut text-sm tracking-widest hover:border-antiqueGold hover:text-antiqueGold transition rounded-sm">
+                        聆听演奏片段
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-5">
+                <div class="relative p-3 border border-antiqueGold/40 rounded-sm bg-cream">
+                    <!-- 替换为你自己的形象照，将照片放在 images/hero.jpg -->
+                    <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80" 
+                         alt="钢琴演奏形象照" 
+                         class="w-full h-[420px] object-cover sepia-[.15]">
+                    <div class="mt-3 flex justify-between items-center text-xs text-taupe px-1">
+                        <span>一对一精品琴房授课</span>
+                        <span class="font-display italic text-antiqueGold">Est. 2018</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gold-divider max-w-4xl mx-auto"></div>
+
+    <!-- 关于导师 (About) -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs tracking-[0.25em] text-antiqueGold uppercase font-display">Biography</span>
+                <h2 class="text-3xl font-bold mt-2">导师履历与教学背景</h2>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-12 items-start">
+                <div class="md:col-span-4">
+                    <!-- 替换为你的竖版头像或教学照，路径 images/avatar.jpg -->
+                    <img src="https://images.unsplash.com/photo-1552422535-c45813c61732?auto=format&fit=crop&w=600&q=80" 
+                         alt="钢琴导师肖像" 
+                         class="w-full h-80 object-cover rounded-sm shadow-sm border border-antiqueGold/20">
+                </div>
+                <div class="md:col-span-8 space-y-6">
+                    <h3 class="text-2xl font-semibold text-walnut">李老师 <span class="text-sm font-normal text-taupe ml-2">钢琴演奏硕士 / 资深钢琴教育者</span></h3>
+                    <p class="text-taupe leading-relaxed font-light">
+                        自幼习琴，先后求学于国内专业音乐院校及欧洲国立音乐学院，获钢琴演奏硕士学位。多年深耕一线钢琴教育，熟悉国内外主流考级体系与艺术院校选拔标准，擅长针对不同年龄段学员的生理条件定制松弛、自然的发力体系。
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-6 pt-4 border-t border-antiqueGold/20">
+                        <div>
+                            <h4 class="text-sm font-bold text-antiqueGold tracking-wider mb-3">教育与获奖背景</h4>
+                            <ul class="space-y-2.5 text-sm text-taupe">
+                                <li>• 意大利国立音乐学院 钢琴演奏硕士</li>
+                                <li>• 省级音乐类专业统考名列前茅</li>
+                                <li>• 国际艺术交流赛事钢琴组金奖</li>
+                                <li>• 多年艺术培训中心及高校钢琴教学经验</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-antiqueGold tracking-wider mb-3">教学核心理念</h4>
+                            <ul class="space-y-2.5 text-sm text-taupe">
+                                <li>• <strong>科学触键：</strong>从启蒙阶段建立自然重量弹奏，避免手腕僵硬</li>
+                                <li>• <strong>听觉先行：</strong>培养独立辨别音色层次与多声部线条的能力</li>
+                                <li>• <strong>视奏与乐理：</strong>课堂融入基础和声与视奏训练，告别死记硬背</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程体系 (Courses) -->
+    <section id="courses" class="py-24 px-6 bg-cream/70 border-y border-antiqueGold/15">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs tracking-[0.25em] text-antiqueGold uppercase font-display">Curriculum</span>
+                <h2 class="text-3xl font-bold mt-2">一对一课程设置</h2>
+                <p class="text-taupe text-sm mt-3">根据学员年龄、基础与目标定制专属教学进度（45分钟 / 60分钟课时）</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 课程卡片 1 -->
+                <div class="bg-parchment p-8 border border-antiqueGold/25 rounded-sm hover:border-antiqueGold transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-display tracking-widest text-antiqueGold">01 / ENLIGHTENMENT</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">少儿钢琴启蒙与基础</h3>
+                        <p class="text-sm text-taupe leading-relaxed mb-6 font-light">
+                            适合 4.5 岁以上零基础儿童。通过趣味节奏律动、五线谱识谱游戏与规范手型引导，保护孩子对音乐的好奇心，打下扎实的基本功。
+                        </p>
+                    </div>
+                    <ul class="text-xs text-walnut/80 space-y-2 border-t border-antiqueGold/15 pt-4">
+                        <li>✓ 正确坐姿与自然放松手型建立</li>
+                        <li>✓ 独立识谱与基础节奏感训练</li>
+                        <li>✓ 定期举办小型沙龙汇报演出</li>
+                    </ul>
+                </div>
+
+                <!-- 课程卡片 2 -->
+                <div class="bg-parchment p-8 border border-antiqueGold/25 rounded-sm hover:border-antiqueGold transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-display tracking-widest text-antiqueGold">02 / EXAMINATION</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">考级进阶与比赛指导</h3>
+                        <p class="text-sm text-taupe leading-relaxed mb-6 font-light">
+                            面向有一定基础的学员，覆盖音协、上音、英皇（ABRSM）考级及各类青少年钢琴比赛。注重音乐表现力与曲目完整度，而非单纯应试。
+                        </p>
+                    </div>
+                    <ul class="text-xs text-walnut/80 space-y-2 border-t border-antiqueGold/15 pt-4">
+                        <li>✓ 音阶、琶音与练习曲技术专项突破</li>
+                        <li>✓ 巴洛克、古典、浪漫派作品风格解析</li>
+                        <li>✓ 考前模拟与舞台心理抗压训练</li>
+                    </ul>
+                </div>
+
+                <!-- 课程卡片 3 -->
+                <div class="bg-parchment p-8 border border-antiqueGold/25 rounded-sm hover:border-antiqueGold transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-display tracking-widest text-antiqueGold">03 / ADULT & ART EXAM</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">成人兴趣圆梦 / 艺考专项</h3>
+                        <p class="text-sm text-taupe leading-relaxed mb-6 font-light">
+                            为成人爱好者定制古典小品或影视经典曲目速成与系统提升方案；同时为音乐艺考生提供主项钢琴精修及曲目编排。
+                        </p>
+                    </div>
+                    <ul class="text-xs text-walnut/80 space-y-2 border-t border-antiqueGold/15 pt-4">
+                        <li>✓ 成人零基础快速上手心仪曲目</li>
+                        <li>✓ 艺考曲目深度打磨与音乐处理</li>
+                        <li>✓ 灵活预约上课时间</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 演奏视频展示墙 (Videos) -->
+    <section id="videos" class="py-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs tracking-[0.25em] text-antiqueGold uppercase font-display">Repertoire & Recordings</span>
+                <h2 class="text-3xl font-bold mt-2">演奏与教学实录</h2>
+                <p class="text-taupe text-sm mt-3">点击播放近期独奏片段与学生沙龙演出记录</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 视频框 1：替换 src 为你的 B站/YouTube 嵌入链接 -->
+                <div class="bg-cream p-4 border border-antiqueGold/20 rounded-sm">
+                    <div class="aspect-w-16 aspect-h-9 w-full h-60 bg-walnut/10 overflow-hidden">
+                        <!-- 示例为B站通用播放器结构，实际使用时在B站视频点分享->嵌入代码，替换下方 src 即可 -->
+                        <iframe src="//player.bilibili.com/player.html?bvid=BV1GJ411x7h7&page=1&high_quality=1&danmaku=0" 
+                                scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+                                class="w-full h-full">
+                        </iframe>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="font-bold text-walnut">肖邦《夜曲》Op.9 No.2 演奏实录</h3>
+                        <p class="text-xs text-taupe mt-1">音乐会现场录音 · 诠释浪漫派歌唱性触键</p>
+                    </div>
+                </div>
+
+                <!-- 视频框 2 -->
+                <div class="bg-cream p-4 border border-antiqueGold/20 rounded-sm">
+                    <div class="aspect-w-16 aspect-h-9 w-full h-60 bg-walnut/10 overflow-hidden">
+                        <iframe src="//player.bilibili.com/player.html?bvid=BV1GJ411x7h7&page=1&high_quality=1&danmaku=0" 
+                                scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+                                class="w-full h-full">
+                        </iframe>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="font-bold text-walnut">巴赫《平均律》教学示范片段</h3>
+                        <p class="text-xs text-taupe mt-1">声部层次分析与指法连贯性示范</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教学成果与口碑 (Achievements) -->
+    <section id="students" class="py-20 px-6 bg-walnut text-parchment">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-antiqueGold/30">
+                <div class="py-4">
+                    <div class="text-4xl font-display font-bold text-antiqueGold">100%</div>
+                    <div class="text-sm tracking-widest mt-2">考级通过率</div>
+                    <p class="text-xs text-parchment/70 mt-1">多名学员获音协/英皇优秀等级</p>
+                </div>
+                <div class="py-4">
+                    <div class="text-4xl font-display font-bold text-antiqueGold">8+ 年</div>
+                    <div class="text-sm tracking-widest mt-2">一线钢琴教学经验</div>
+                    <p class="text-xs text-parchment/70 mt-1">累计指导百余名少儿及成人学员</p>
+                </div>
+                <div class="py-4">
+                    <div class="text-4xl font-display font-bold text-antiqueGold">一对一</div>
+                    <div class="text-sm tracking-widest mt-2">三角/立式专业琴房</div>
+                    <p class="text-xs text-parchment/70 mt-1">定期调律维护，沉浸式声学环境</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部预约与联系方式 (Footer) -->
+    <footer class="py-20 px-6 bg-parchment border-t border-antiqueGold/20">
+        <div class="max-w-4xl mx-auto text-center space-y-6">
+            <span class="text-xs tracking-[0.25em] text-antiqueGold uppercase font-display">Contact & Consultation</span>
+            <h2 class="text-3xl font-bold text-walnut">开启您的音乐旅程</h2>
+            <p class="text-taupe text-sm max-w-lg mx-auto leading-relaxed">
+                欢迎预约 30 分钟一对一线下/线上体验评估课，我们将为您或孩子进行手型条件、节奏感及现有水平评估，并制定学习规划。
+            </p>
+            <div class="pt-4">
+                <button onclick="openModal()" class="px-10 py-4 bg-walnut text-parchment text-sm tracking-widest hover:bg-antiqueGold transition duration-300 rounded-sm shadow-md">
+                    添加导师微信预约
+                </button>
+            </div>
+            <div class="pt-12 text-xs text-taupe/70 space-y-1">
+                <p>授课地点：上海市长宁区 / 徐汇区（支持琴房授课及上门指导）</p>
+                <p class="font-display pt-2">© 2026 ATELIER PIANO STUDIO. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 预约微信二维码弹窗 (Modal) -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden bg-walnut/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-parchment border border-antiqueGold/40 max-w-sm w-full p-8 rounded-sm text-center relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-taupe hover:text-walnut text-xl">&times;</button>
+            <span class="text-xs tracking-widest text-antiqueGold font-display uppercase">WeChat Consultation</span>
+            <h3 class="text-xl font-bold text-walnut mt-1 mb-4">扫码添加导师微信</h3>
+            
+            <!-- 替换为你自己的微信二维码图片，放在 images/wechat-qr.png -->
+            <div class="w-48 h-48 mx-auto bg-white p-2 border border-antiqueGold/30 mb-4 flex items-center justify-center">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=WeChatID_Placeholder" 
+                     alt="微信二维码" 
+                     class="w-full h-full object-contain">
+            </div>
+            
+            <p class="text-xs text-taupe leading-relaxed">
+                长按识别或微信扫一扫<br>
+                添加时请备注：<span class="text-walnut font-semibold">“钢琴试听 + 学员年龄/基础”</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('contactModal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+        }
+        // 点击弹窗外部区域关闭弹窗
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
 </body>
 </html>
